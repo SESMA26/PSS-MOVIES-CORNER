@@ -124,7 +124,8 @@
     html[data-theme="light"] .text-sky-300 { color: #0369a1; }
     html[data-theme="light"] .text-emerald-200,
     html[data-theme="light"] .text-emerald-300 { color: #047857; }
-    html[data-theme="light"] .text-purple-200 { color: #6d28d9; }
+    html[data-theme="light"] .text-purple-200,
+    html[data-theme="light"] .text-purple-300 { color: #6d28d9; }
     html[data-theme="light"] .text-red-200,
     html[data-theme="light"] .text-red-300 { color: #b91c1c; }
     html[data-theme="light"] #playerStage .text-amber-400 { color: #fbbf24; }
@@ -846,44 +847,74 @@
   </div>
 
   <!-- =========================================================
-       MODAL INFORMASI & RAKAN STRATEGIK
+       MODAL INFORMASI, DOLBY ATMOS & RAKAN STRATEGIK
        ========================================================= -->
-  <div id="infoModal" class="fixed inset-0 z-[65] hidden items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm sm:items-center">
-    <div class="modal-panel-anim my-auto w-full max-w-lg rounded-2xl border border-white/15 bg-cinema-surface p-5 shadow-2xl sm:p-6">
-      <div class="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+  <div id="infoModal" class="fixed inset-0 z-[65] hidden items-start justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:items-center sm:p-5">
+    <div class="modal-panel-anim my-auto flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-cinema-surface shadow-2xl">
+      <!-- Header Modal Informasi -->
+      <div class="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 py-4 sm:px-6">
         <div class="flex items-center gap-2.5">
           <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cinema-accent/20 text-base font-black text-cinema-accent">ℹ</span>
           <div>
             <h3 class="text-sm font-extrabold text-white sm:text-base">Informasi PSS Movies Corner</h3>
-            <p class="text-[11px] text-cinema-muted">Maklumat tayangan, permohonan & rakan strategik</p>
+            <p class="text-[11px] text-cinema-muted">Maklumat Dolby Atmos, permohonan filem & rakan strategik</p>
           </div>
         </div>
         <button id="closeInfoModalBtn" type="button" aria-label="Tutup Informasi" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20">✕</button>
       </div>
 
-      <div class="space-y-3 text-xs leading-relaxed text-slate-200">
+      <!-- Kandungan Boleh Skrol -->
+      <div class="flex-1 space-y-3 overflow-y-auto p-5 text-xs leading-relaxed text-slate-200 sm:p-6">
         <!-- Item 1 -->
         <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
           <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-purple-500/20 text-[11px] font-black text-purple-200">1</span>
           <p>Dolby Atmos hanya tersedia pada fon telinga yang disokong sahaja. Jika tiada, format 2D akan digunakan.</p>
         </div>
 
-        <!-- Item 2 -->
-        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-[11px] font-black text-sky-200">2</span>
-          <p>Permohonan filem akan dipertimbangkan sekurang-kurangnya 3 hari bekerja.</p>
+        <!-- Item 2 (Keperluan 2 Pembesar Suara) -->
+        <div class="flex items-start gap-3 rounded-xl border border-purple-400/25 bg-purple-500/10 p-3.5">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-purple-500/25 text-[11px] font-black text-purple-200">2</span>
+          <p>Dolby Atmos juga memerlukan sekurang-kurangnya 2 pembesar suara untuk pengalaman terbaik.</p>
         </div>
 
         <!-- Item 3 -->
         <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
-          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-[11px] font-black text-emerald-200">3</span>
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-[11px] font-black text-sky-200">3</span>
+          <p>Permohonan filem akan dipertimbangkan sekurang-kurangnya 3 hari bekerja.</p>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-[11px] font-black text-emerald-200">4</span>
           <p>Permohonan filem akan dipertimbangkan oleh Lembaga Penapis Filem.</p>
         </div>
 
-        <!-- Item 4: Rakan Strategik -->
+        <!-- Senarai Fon Telinga Serasi dengan Dolby Atmos (20 Jenama) -->
+        <div class="rounded-xl border border-purple-400/30 bg-cinema-card/70 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-purple-300">Sokongan Audio Ruang</p>
+              <h4 class="text-sm font-black text-white">🎧 Serasi dengan Dolby Atmos (20 Jenama)</h4>
+            </div>
+            <span id="dolbyDeviceCountBadge" class="rounded-full border border-purple-400/30 bg-purple-500/15 px-2.5 py-0.5 text-[10px] font-bold text-purple-200">20 Jenama</span>
+          </div>
+
+          <div class="mt-3">
+            <input
+              id="dolbyDeviceSearchInput"
+              type="search"
+              placeholder="Cari jenama atau model fon telinga (cth. AirPods, Galaxy Buds, Sony)..."
+              class="min-h-[38px] w-full rounded-xl border border-white/10 bg-cinema-surface px-3 text-xs text-white placeholder-slate-500 outline-none focus:border-purple-400"
+            />
+          </div>
+
+          <div id="dolbyDevicesList" class="mt-3 grid max-h-72 grid-cols-1 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-2"></div>
+        </div>
+
+        <!-- Item 5: Rakan Strategik -->
         <div class="rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 via-cinema-card/85 to-cinema-card p-4">
           <div class="flex items-center gap-2.5">
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500/25 text-[11px] font-black text-amber-300">4</span>
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500/25 text-[11px] font-black text-amber-300">5</span>
             <div>
               <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Rakan Strategik</p>
               <p class="text-sm font-black text-white">Golden Screen Cinemas</p>
@@ -910,7 +941,8 @@
         </div>
       </div>
 
-      <div class="mt-5 flex justify-end">
+      <!-- Footer Modal Informasi -->
+      <div class="flex shrink-0 justify-end border-t border-white/10 px-5 py-3.5 sm:px-6">
         <button id="closeInfoModalFooterBtn" type="button" class="btn-sheen min-h-[40px] rounded-xl bg-cinema-accent px-5 text-xs font-bold text-white hover:bg-cinema-accentHover">Faham</button>
       </div>
     </div>
@@ -1458,6 +1490,230 @@
     const SHEETS_CACHE_STORAGE_KEY = "pss_movies_sheets_db_cache_v2";
     const THEME_STORAGE_KEY = "pss_movies_theme_v1";
 
+    // --- SENARAI FON TELINGA SERASI DENGAN DOLBY ATMOS (20 JENAMA) ---
+    const DOLBY_ATMOS_COMPATIBLE_DEVICES = [
+      {
+        num: 1,
+        brand: "Samsung",
+        models: [
+          "Galaxy Buds3 Pro",
+          "Galaxy Buds2 Pro",
+          "Galaxy Buds3",
+          "Galaxy Buds3 FE",
+          "Galaxy Buds FE"
+        ]
+      },
+      {
+        num: 2,
+        brand: "Apple",
+        models: [
+          "AirPods Pro 3",
+          "AirPods Pro 2",
+          "AirPods Pro (1st Generation)",
+          "AirPods 4 with ANC",
+          "AirPods 4",
+          "AirPods (3rd Generation)",
+          "AirPods (2nd Generation)",
+          "AirPods (1st Generation)"
+        ]
+      },
+      {
+        num: 3,
+        brand: "Sony",
+        models: [
+          "WF-1000XM6",
+          "WF-1000XM5",
+          "WF-1000XM4",
+          "WF-1000XM3",
+          "LinkBuds Fit",
+          "LinkBuds S",
+          "LinkBuds Open",
+          "LinkBuds"
+        ]
+      },
+      {
+        num: 4,
+        brand: "JBL",
+        models: [
+          "Tour Pro 3",
+          "Tour Pro 2",
+          "Live Beam 3",
+          "Live Buds 3",
+          "Live Pro 2",
+          "Live Free 2",
+          "Reflect Aero"
+        ]
+      },
+      {
+        num: 5,
+        brand: "Bose",
+        models: [
+          "QuietComfort Ultra Earbuds (2nd Gen)",
+          "QuietComfort Ultra Earbuds",
+          "QuietComfort Earbuds II",
+          "QuietComfort Earbuds",
+          "Ultra Open Earbuds"
+        ]
+      },
+      {
+        num: 6,
+        brand: "OnePlus",
+        models: [
+          "Buds Pro 3",
+          "Buds Pro 2",
+          "Buds 3",
+          "Buds 4",
+          "Buds Ace 2"
+        ]
+      },
+      {
+        num: 7,
+        brand: "Xiaomi",
+        models: [
+          "Xiaomi Buds 5 Pro",
+          "Xiaomi Buds 5",
+          "Xiaomi Buds 4 Pro",
+          "Xiaomi Buds 4",
+          "Redmi Buds 6 Pro",
+          "Redmi Buds 5 Pro"
+        ]
+      },
+      {
+        num: 8,
+        brand: "Huawei",
+        models: [
+          "FreeBuds Pro 4",
+          "FreeBuds Pro 3",
+          "FreeBuds Pro 2",
+          "FreeBuds 5",
+          "FreeBuds 6"
+        ]
+      },
+      {
+        num: 9,
+        brand: "Nothing",
+        models: [
+          "Nothing Ear (2024)",
+          "Nothing Ear (a)",
+          "Nothing Ear (2)",
+          "Nothing Ear (stick)"
+        ]
+      },
+      {
+        num: 10,
+        brand: "Soundcore / Anker",
+        models: [
+          "Liberty 4 Pro",
+          "Liberty 4 NC",
+          "Liberty 4",
+          "Liberty 3 Pro",
+          "Space A40"
+        ]
+      },
+      {
+        num: 11,
+        brand: "Technics",
+        models: [
+          "EAH-AZ100",
+          "EAH-AZ80",
+          "EAH-AZ60M2",
+          "EAH-AZ60"
+        ]
+      },
+      {
+        num: 12,
+        brand: "Sennheiser",
+        models: [
+          "Momentum True Wireless 4",
+          "Momentum True Wireless 3",
+          "Momentum True Wireless 2",
+          "ACCENTUM True Wireless"
+        ]
+      },
+      {
+        num: 13,
+        brand: "Google",
+        models: [
+          "Pixel Buds Pro 2",
+          "Pixel Buds Pro",
+          "Pixel Buds A-Series",
+          "Pixel Buds (2nd Generation)"
+        ]
+      },
+      {
+        num: 14,
+        brand: "OPPO",
+        models: [
+          "Enco X3",
+          "Enco X2",
+          "Enco X3i",
+          "Enco Air 4 Pro"
+        ]
+      },
+      {
+        num: 15,
+        brand: "realme",
+        models: [
+          "Buds Air 6 Pro",
+          "Buds Air 5 Pro",
+          "Buds Air 6",
+          "Buds Air 5"
+        ]
+      },
+      {
+        num: 16,
+        brand: "Beats",
+        models: [
+          "Beats Fit Pro",
+          "Beats Studio Buds +",
+          "Beats Studio Buds",
+          "Powerbeats Pro 2"
+        ]
+      },
+      {
+        num: 17,
+        brand: "Bang & Olufsen",
+        models: [
+          "Beoplay Eleven",
+          "Beoplay EX",
+          "Beoplay EQ"
+        ]
+      },
+      {
+        num: 18,
+        brand: "Bowers & Wilkins",
+        models: [
+          "Pi8",
+          "Pi7 S2",
+          "Pi7"
+        ]
+      },
+      {
+        num: 19,
+        brand: "Jabra",
+        models: [
+          "Elite 10 Gen 2",
+          "Elite 10",
+          "Elite 8 Active Gen 2",
+          "Elite 8 Active"
+        ]
+      },
+      {
+        num: 20,
+        brand: "Creative",
+        models: [
+          "Aurvana Ace 2",
+          "Aurvana Ace",
+          "Outlier Pro",
+          "Outlier Air V3",
+          "Outlier Gold",
+          "Outlier Air",
+          "Zen Air Pro",
+          "Zen Air 2"
+        ]
+      }
+    ];
+
     // --- TEMA APLIKASI ---
     const APP_THEMES = [
       { id: "cinema", name: "Pawagam Merah", desc: "Gelap klasik dengan aksen merah pawagam", bg: "#090b10", accent: "#e50914", isDark: true },
@@ -1609,8 +1865,49 @@
       if (typeof fn === "function") await fn();
     });
 
-    // --- MODAL INFORMASI ---
+    // --- MODAL INFORMASI & SENARAI PERANTI DOLBY ATMOS ---
+    function renderDolbyDevicesList(filterQuery = "") {
+      const container = document.getElementById("dolbyDevicesList");
+      const badge = document.getElementById("dolbyDeviceCountBadge");
+      if (!container) return;
+
+      const q = String(filterQuery || "").trim().toLowerCase();
+      const filteredBrands = DOLBY_ATMOS_COMPATIBLE_DEVICES.map(group => {
+        if (!q) return group;
+        const brandMatches = group.brand.toLowerCase().includes(q);
+        const matchingModels = brandMatches
+          ? group.models
+          : group.models.filter(m => m.toLowerCase().includes(q));
+        if (!matchingModels.length) return null;
+        return { ...group, models: matchingModels };
+      }).filter(Boolean);
+
+      const totalModels = filteredBrands.reduce((sum, g) => sum + g.models.length, 0);
+      if (badge) {
+        badge.textContent = `${filteredBrands.length} Jenama • ${totalModels} Model`;
+      }
+
+      if (!filteredBrands.length) {
+        container.innerHTML = `<p class="col-span-full rounded-xl border border-dashed border-white/15 p-4 text-center text-xs text-cinema-muted">Tiada jenama atau model fon telinga sepadan dengan carian anda.</p>`;
+        return;
+      }
+
+      container.innerHTML = filteredBrands.map(g => `
+        <div class="rounded-xl border border-white/10 bg-cinema-surface/85 p-3">
+          <div class="mb-2 flex items-center justify-between gap-2 border-b border-white/10 pb-1.5">
+            <p class="text-xs font-extrabold text-white">${g.num}. ${escapeHtml(g.brand)}</p>
+            <span class="rounded-md bg-purple-500/15 px-1.5 py-0.5 text-[10px] font-bold text-purple-200">${g.models.length}</span>
+          </div>
+          <ul class="space-y-1 text-[11px] text-slate-300">
+            ${g.models.map(m => `<li class="flex items-start gap-1.5"><span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-purple-400"></span><span>${escapeHtml(m)}</span></li>`).join("")}
+          </ul>
+        </div>`).join("");
+    }
+
     function openInfoModal() {
+      const searchInput = document.getElementById("dolbyDeviceSearchInput");
+      if (searchInput) searchInput.value = "";
+      renderDolbyDevicesList("");
       const modal = document.getElementById("infoModal");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -1624,6 +1921,9 @@
 
     document.querySelectorAll("[data-open-info-modal]").forEach(btn => {
       btn.addEventListener("click", openInfoModal);
+    });
+    document.getElementById("dolbyDeviceSearchInput").addEventListener("input", (e) => {
+      renderDolbyDevicesList(e.target.value);
     });
     document.getElementById("closeInfoModalBtn").addEventListener("click", closeInfoModal);
     document.getElementById("closeInfoModalFooterBtn").addEventListener("click", closeInfoModal);
