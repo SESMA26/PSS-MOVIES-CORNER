@@ -320,7 +320,11 @@
        HALAMAN LOG MASUK (Skrin Penuh)
        ========================================================= -->
   <section id="loginPage" class="relative z-10 flex min-h-screen flex-col items-center justify-between px-4 py-8">
-    <div class="flex w-full max-w-md justify-end">
+    <div class="flex w-full max-w-md justify-end gap-2">
+      <button type="button" data-open-info-modal class="flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-cinema-surface/85 px-3 text-xs font-bold text-white shadow backdrop-blur hover:bg-cinema-card">
+        <span>ℹ</span>
+        <span>Informasi</span>
+      </button>
       <button type="button" data-open-theme-modal class="flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-cinema-surface/85 px-3 text-xs font-bold text-white shadow backdrop-blur hover:bg-cinema-card">
         <span>🎨</span>
         <span>Tema</span>
@@ -404,7 +408,11 @@
        HALAMAN DAFTAR AKAUN (Skrin Penuh)
        ========================================================= -->
   <section id="signupPage" class="relative z-10 hidden min-h-screen flex-col items-center justify-between px-4 py-8">
-    <div class="flex w-full max-w-md justify-end">
+    <div class="flex w-full max-w-md justify-end gap-2">
+      <button type="button" data-open-info-modal class="flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-cinema-surface/85 px-3 text-xs font-bold text-white shadow backdrop-blur hover:bg-cinema-card">
+        <span>ℹ</span>
+        <span>Informasi</span>
+      </button>
       <button type="button" data-open-theme-modal class="flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/15 bg-cinema-surface/85 px-3 text-xs font-bold text-white shadow backdrop-blur hover:bg-cinema-card">
         <span>🎨</span>
         <span>Tema</span>
@@ -535,6 +543,16 @@
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            data-open-info-modal
+            title="Informasi & Rakan Strategik"
+            class="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-cinema-surface px-3 text-xs font-bold text-white transition hover:bg-cinema-card"
+          >
+            <span>ℹ</span>
+            <span class="hidden sm:inline">Informasi</span>
+          </button>
+
+          <button
+            type="button"
             data-open-theme-modal
             title="Tukar Tema Aplikasi"
             class="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-cinema-surface px-3 text-xs font-bold text-white transition hover:bg-cinema-card"
@@ -599,6 +617,9 @@
               </button>
               <button id="openFeedbackModalBtn" type="button" class="min-h-[40px] rounded-xl border border-sky-400/30 bg-sky-500/15 px-3.5 text-xs font-bold text-sky-200 hover:bg-sky-500/25">
                 💬 Aduan & Cadangan
+              </button>
+              <button type="button" data-open-info-modal class="min-h-[40px] rounded-xl border border-amber-400/30 bg-amber-500/15 px-3.5 text-xs font-bold text-amber-200 hover:bg-amber-500/25">
+                ℹ Informasi
               </button>
             </div>
           </div>
@@ -825,7 +846,78 @@
   </div>
 
   <!-- =========================================================
-       MODAL DETAILS FILEM
+       MODAL INFORMASI & RAKAN STRATEGIK
+       ========================================================= -->
+  <div id="infoModal" class="fixed inset-0 z-[65] hidden items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm sm:items-center">
+    <div class="modal-panel-anim my-auto w-full max-w-lg rounded-2xl border border-white/15 bg-cinema-surface p-5 shadow-2xl sm:p-6">
+      <div class="mb-4 flex items-center justify-between gap-3 border-b border-white/10 pb-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-cinema-accent/20 text-base font-black text-cinema-accent">ℹ</span>
+          <div>
+            <h3 class="text-sm font-extrabold text-white sm:text-base">Informasi PSS Movies Corner</h3>
+            <p class="text-[11px] text-cinema-muted">Maklumat tayangan, permohonan & rakan strategik</p>
+          </div>
+        </div>
+        <button id="closeInfoModalBtn" type="button" aria-label="Tutup Informasi" class="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-bold text-white hover:bg-white/20">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs leading-relaxed text-slate-200">
+        <!-- Item 1 -->
+        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-purple-500/20 text-[11px] font-black text-purple-200">1</span>
+          <p>Dolby Atmos hanya tersedia pada fon telinga yang disokong sahaja. Jika tiada, format 2D akan digunakan.</p>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-[11px] font-black text-sky-200">2</span>
+          <p>Permohonan filem akan dipertimbangkan sekurang-kurangnya 3 hari bekerja.</p>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="flex items-start gap-3 rounded-xl border border-white/10 bg-cinema-card/75 p-3.5">
+          <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-emerald-500/20 text-[11px] font-black text-emerald-200">3</span>
+          <p>Permohonan filem akan dipertimbangkan oleh Lembaga Penapis Filem.</p>
+        </div>
+
+        <!-- Item 4: Rakan Strategik -->
+        <div class="rounded-xl border border-amber-400/30 bg-gradient-to-br from-amber-500/10 via-cinema-card/85 to-cinema-card p-4">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-amber-500/25 text-[11px] font-black text-amber-300">4</span>
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Rakan Strategik</p>
+              <p class="text-sm font-black text-white">Golden Screen Cinemas</p>
+            </div>
+          </div>
+
+          <div class="mt-3 overflow-hidden rounded-xl border border-white/10 bg-black/40 p-3">
+            <img
+              id="infoPartnerImg"
+              src="https://lh3.googleusercontent.com/d/1-Sz3NvS3omOz3SuY0-VZw4WqTWKF44cL=w900"
+              alt="Golden Screen Cinemas"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              data-mirrors='["https://lh3.googleusercontent.com/d/1-Sz3NvS3omOz3SuY0-VZw4WqTWKF44cL=w900","https://drive.google.com/thumbnail?id=1-Sz3NvS3omOz3SuY0-VZw4WqTWKF44cL&sz=w900","https://drive.google.com/uc?export=view&id=1-Sz3NvS3omOz3SuY0-VZw4WqTWKF44cL"]'
+              data-mirror-idx="0"
+              onerror="window.__pssPosterFallback(this)"
+              class="mx-auto max-h-40 w-full rounded-lg object-contain"
+            />
+            <div class="hidden h-28 w-full flex-col items-center justify-center rounded-lg bg-cinema-surface/80 p-3 text-center">
+              <span class="text-sm font-black tracking-wide text-amber-300">GOLDEN SCREEN CINEMAS</span>
+              <span class="mt-1 text-[10px] text-cinema-muted">Rakan Strategik Rasmi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex justify-end">
+        <button id="closeInfoModalFooterBtn" type="button" class="btn-sheen min-h-[40px] rounded-xl bg-cinema-accent px-5 text-xs font-bold text-white hover:bg-cinema-accentHover">Faham</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL BUTIRAN FILEM
        ========================================================= -->
   <div id="movieDetailsModal" class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-black/85 p-3 backdrop-blur-sm sm:p-6">
     <div class="modal-panel-anim my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-cinema-surface shadow-2xl">
@@ -889,7 +981,7 @@
   </div>
 
   <!-- =========================================================
-       MODAL PEMAIN VIDEO (Skrin Penuh Automatik & Sari Kata)
+       MODAL PEMAIN VIDEO (Skrin Penuh Automatik & Sari Kata Google Drive)
        ========================================================= -->
   <div id="playerModal" class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-black/90 p-3 backdrop-blur-sm sm:p-6">
     <div class="modal-panel-anim my-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-white/15 bg-cinema-surface shadow-2xl">
@@ -1517,6 +1609,28 @@
       if (typeof fn === "function") await fn();
     });
 
+    // --- MODAL INFORMASI ---
+    function openInfoModal() {
+      const modal = document.getElementById("infoModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeInfoModal() {
+      const modal = document.getElementById("infoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    document.querySelectorAll("[data-open-info-modal]").forEach(btn => {
+      btn.addEventListener("click", openInfoModal);
+    });
+    document.getElementById("closeInfoModalBtn").addEventListener("click", closeInfoModal);
+    document.getElementById("closeInfoModalFooterBtn").addEventListener("click", closeInfoModal);
+    document.getElementById("infoModal").addEventListener("click", (e) => {
+      if (e.target.id === "infoModal") closeInfoModal();
+    });
+
     // --- ENJIN TEMA APLIKASI ---
     function applyTheme(themeId, { persist = true, notify = false } = {}) {
       const chosen = APP_THEMES.find(t => t.id === themeId) || APP_THEMES[0];
@@ -1784,7 +1898,6 @@
     async function callAppsScriptPost(payload) {
       const base = getActiveWebAppUrl();
       if (!base) throw new Error("URL Web App Google Apps Script belum ditetapkan.");
-      // Guna text/plain supaya pelayar tidak menghantar CORS preflight OPTIONS kepada Apps Script
       const res = await fetch(base, {
         method: "POST",
         redirect: "follow",
@@ -1827,7 +1940,6 @@
           appSettings = { ...appSettings, ...data.settings };
         }
 
-        // Segerakkan semula maklumat pengguna aktif (seperti kegemaran & nama paparan)
         if (currentSessionUser) {
           const freshUser = users.find(u => u.id === currentSessionUser.id || u.username === currentSessionUser.username);
           if (freshUser) saveSessionUser(freshUser);
@@ -1919,7 +2031,6 @@
         }
       }
 
-      // Kemas kini maklumat header pengguna
       const name = currentSessionUser?.displayName || currentSessionUser?.username || (adminUnlocked ? "Pentadbir" : "Penonton");
       document.getElementById("headerUserName").textContent = name;
       document.getElementById("headerUserAvatar").textContent = name.charAt(0).toUpperCase();
@@ -2233,7 +2344,7 @@
       }
     });
 
-    // --- MODAL DETAILS FILEM ---
+    // --- MODAL BUTIRAN FILEM ---
     function updateDetailsFavoriteButton() {
       const btn = document.getElementById("detailsFavoriteBtn");
       if (!btn || !activeDetailsMovieId) return;
@@ -2389,13 +2500,11 @@
     function enterStageFullscreen() {
       const stage = document.getElementById("playerStage");
       if (!stage) return;
-      // Aktifkan mod skrin penuh CSS dahulu supaya pantas & serasi pada Safari iPad
       isPseudoFullscreen = true;
       stage.classList.add("stage-pseudo-fullscreen");
       document.body.style.overflow = "hidden";
       syncFullscreenExitButton();
 
-      // Cuba juga Fullscreen API natif jika disokong oleh pelayar
       try {
         if (stage.requestFullscreen) {
           stage.requestFullscreen().catch(() => {});
@@ -2450,7 +2559,6 @@
         fallback.classList.add("hidden");
         fallback.classList.remove("flex");
         iframe.src = `https://drive.google.com/file/d/${encodeURIComponent(driveId)}/preview`;
-        // Filem sedang dimainkan: aktifkan zon pengesan & sorok butang keluar secara automatik selepas seketika
         isMoviePlaying = true;
         syncFullscreenExitButton();
         scheduleExitBtnAutoHide(2400);
@@ -2458,7 +2566,6 @@
         iframe.src = "about:blank";
         fallback.classList.remove("hidden");
         fallback.classList.add("flex");
-        // Tiada video dimainkan: kekalkan butang Keluar Filem kelihatan
         isMoviePlaying = false;
         syncFullscreenExitButton();
         setStageControlsVisible(true);
@@ -2498,14 +2605,12 @@
       document.getElementById("playerTitle").textContent = movie.title;
       document.getElementById("playerMeta").textContent = `${movie.genre || "Umum"} • ${movie.year || 2026} • ${movie.durationMin || 90} min`;
 
-      // Papar lencana format sebagai maklumat penonton sahaja (tanpa pilihan)
       const fmtBadgesHtml = formats
         .map(f => `<span class="rounded-md border px-2 py-0.5 text-[10px] font-bold ${formatBadgeClass(f)}">${escapeHtml(f)}</span>`)
         .join("");
       document.getElementById("playerFormatBadges").innerHTML = fmtBadgesHtml;
       document.getElementById("preRollFormatBadges").innerHTML = fmtBadgesHtml;
 
-      // Isi info amaran bawah pemain
       const advBox = document.getElementById("playerAdvisoryBox");
       advBox.className = `rounded-xl border p-3.5 text-xs ${rating.borderClass}`;
       advBox.innerHTML = `
@@ -2523,7 +2628,6 @@
       document.getElementById("playerNoVideoFallback").classList.add("hidden");
       document.getElementById("broadcastAdvisoryBanner").classList.add("hidden");
 
-      // Sediakan skrin pra-tayangan FINAS/LPF
       document.getElementById("preRollRatingBadge").textContent = rating.code;
       document.getElementById("preRollRatingBadge").className = `rounded-2xl px-5 py-2.5 text-3xl font-black shadow-xl ${rating.badgeClass}`;
       document.getElementById("preRollMovieTitle").textContent = movie.title;
@@ -2550,7 +2654,6 @@
 
       updatePlayerFavoriteButton();
 
-      // Terus masuk ke paparan penuh sebelum memulakan filem (butang kekal kelihatan semasa pra-tayangan)
       enterStageFullscreen();
       setStageControlsVisible(true);
 
@@ -2614,7 +2717,6 @@
       stageTopSensorEl.addEventListener(evtName, revealExitMovieBtn, { passive: true });
     });
 
-    // Jika pengguna mengetik di dalam iframe video Google Drive, acara blur tetingkap akan memunculkan butang Keluar Filem
     window.addEventListener("blur", () => {
       if (activePlayerMovieId && isMoviePlaying && isStageCurrentlyFullscreen() && document.activeElement === document.getElementById("playerIframe")) {
         revealExitMovieBtn();
@@ -2644,7 +2746,11 @@
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (activePlayerMovieId) {
+        if (!document.getElementById("infoModal").classList.contains("hidden")) {
+          closeInfoModal();
+        } else if (!document.getElementById("themeModal").classList.contains("hidden")) {
+          closeThemeModal();
+        } else if (activePlayerMovieId) {
           closePlayerModal();
         } else if (activeDetailsMovieId) {
           closeMovieDetailsModal();
